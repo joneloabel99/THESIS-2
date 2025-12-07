@@ -1,0 +1,70 @@
+export const ROLES = {
+  ADMIN: "4c878d8f-e438-417d-b7eb-822eac0afc3a",
+  MANAGER: "c2c1d28c-e2a7-4cc8-9681-6434aa5bf82c",
+  STAFF: "5462a582-a62f-488e-96da-899d6c8721df",
+  VIEWER: "78b78a76-0d05-4812-b416-12e3658b356d",
+};
+
+export const PERMISSIONS = {
+  DASHBOARD: "dashboard",
+  ITEMS_MANAGEMENT: "items_management",
+  STOCK_RECEIVING: "stock_receiving",
+  STOCK_ISSUANCE: "stock_issuance",
+  CUSTODIANS: "custodians",
+  STOCK_CARD: "stock_card",
+  PHYSICAL_COUNT: "physical_count",
+  DEPT_REQUESTS: "dept_requests",
+  USER_ROLES: "user_roles",
+  SETTINGS: "settings",
+};
+
+export const rolePermissions: Record<string, string[]> = {
+  [ROLES.ADMIN]: [
+    PERMISSIONS.DASHBOARD,
+    PERMISSIONS.ITEMS_MANAGEMENT,
+    PERMISSIONS.STOCK_RECEIVING,
+    PERMISSIONS.STOCK_ISSUANCE,
+    PERMISSIONS.CUSTODIANS,
+    PERMISSIONS.STOCK_CARD,
+    PERMISSIONS.PHYSICAL_COUNT,
+    PERMISSIONS.DEPT_REQUESTS,
+    PERMISSIONS.USER_ROLES,
+    PERMISSIONS.SETTINGS,
+  ],
+  [ROLES.MANAGER]: [
+    PERMISSIONS.DASHBOARD,
+    PERMISSIONS.ITEMS_MANAGEMENT,
+    PERMISSIONS.STOCK_RECEIVING,
+    PERMISSIONS.STOCK_ISSUANCE,
+    PERMISSIONS.CUSTODIANS,
+    PERMISSIONS.STOCK_CARD,
+    PERMISSIONS.PHYSICAL_COUNT,
+    PERMISSIONS.DEPT_REQUESTS,
+    PERMISSIONS.SETTINGS,
+  ],
+  [ROLES.STAFF]: [
+    PERMISSIONS.DASHBOARD,
+    PERMISSIONS.ITEMS_MANAGEMENT,
+    PERMISSIONS.STOCK_RECEIVING,
+    PERMISSIONS.STOCK_ISSUANCE,
+    PERMISSIONS.CUSTODIANS,
+    PERMISSIONS.STOCK_CARD,
+    PERMISSIONS.PHYSICAL_COUNT,
+  ],
+  [ROLES.VIEWER]: [
+    PERMISSIONS.DASHBOARD,
+    PERMISSIONS.CUSTODIANS,
+    PERMISSIONS.STOCK_CARD,
+  ],
+};
+
+export const ROLE_UUID_MAP: Record<string, string> = {
+  admin: ROLES.ADMIN,
+  manager: ROLES.MANAGER,
+  staff: ROLES.STAFF,
+  viewer: ROLES.VIEWER,
+};
+
+export function getRoleNameFromId(roleId: string): string | undefined {
+  return Object.keys(ROLES).find(key => ROLES[key as keyof typeof ROLES] === roleId)?.toLowerCase();
+}
